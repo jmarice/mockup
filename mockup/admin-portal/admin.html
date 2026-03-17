@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barangay Admin Portal</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Barangay Admin</h2>
+  <ul>
+    <li onclick="showSection('dashboard')">Dashboard</li>
+    <li onclick="showSection('households')">Households & Residents</li>
+    <li onclick="showSection('health')">Health & Nutrition</li>
+    <li onclick="showSection('seniors')">Seniors</li>
+    <li onclick="showSection('daycare')">Daycare</li>
+    <li onclick="showSection('reports')">Reports</li>
+    <li onclick="showSection('settings')">Settings</li>
+  </ul>
+</div>
+
+<div class="main-content">
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="section active">
+    <h1>Dashboard</h1>
+    <div class="cards">
+      <div class="card">
+        <h3>Total Households</h3>
+        <p id="totalHouseholds">0</p>
+      </div>
+      <div class="card">
+        <h3>Total Residents</h3>
+        <p id="totalResidents">0</p>
+      </div>
+      <div class="card">
+        <h3>Seniors</h3>
+        <p id="totalSeniors">0</p>
+      </div>
+      <div class="card">
+        <h3>Daycare</h3>
+        <p id="totalDaycare">0</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Households -->
+  <div id="households" class="section">
+    <h1>Households & Residents</h1>
+    <table id="householdTable">
+      <thead>
+        <tr>
+          <th>Household ID</th>
+          <th>Head of Family</th>
+          <th>Purok</th>
+          <th>Members</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Health & Nutrition -->
+  <div id="health" class="section">
+    <h1>Health & Nutrition</h1>
+    <div class="lists">
+      <div class="member-list" id="healthMemberList"><h4>Health Members</h4></div>
+      <div class="member-list" id="nutritionMemberList"><h4>Nutrition Members</h4></div>
+    </div>
+    <div class="details">
+      <div id="healthCardContainer"></div>
+      <div id="nutritionCardContainer"></div>
+    </div>
+  </div>
+
+  <!-- Seniors -->
+  <div id="seniors" class="section">
+    <h1>Seniors (60+)</h1>
+    <div id="seniorContainer"></div>
+  </div>
+
+  <!-- Daycare -->
+  <div id="daycare" class="section">
+    <h1>Daycare (0-5)</h1>
+    <div id="daycareContainer"></div>
+  </div>
+
+  <!-- Reports -->
+  <div id="reports" class="section">
+    <h1>Reports</h1>
+    <button onclick="exportCSV()">Export CSV</button>
+    <button onclick="generateCharts()">Generate Charts</button>
+  </div>
+
+  <!-- Settings -->
+  <div id="settings" class="section">
+    <h1>Settings</h1>
+    <p>Manage admin accounts and configurations here.</p>
+  </div>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

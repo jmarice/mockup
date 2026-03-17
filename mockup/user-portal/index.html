@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barangay Resident Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Barangay Resident Portal</h1>
+  <div>👤 Resident</div>
+</header>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3>📂 Sections</h3>
+    <ul>
+      <li onclick="showSection('demographics')">Demographics</li>
+      <li onclick="showSection('health')">Health</li>
+      <li onclick="showSection('nutrition')">Nutrition</li>
+      <li onclick="showSection('seniors')">Seniors</li>
+      <li onclick="showSection('daycare')">Daycare</li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Demographics -->
+    <section id="demographics" class="section active">
+      <div class="card">
+        <h2>Household Information</h2>
+        <input type="text" id="householdId" placeholder="Household ID">
+        <input type="text" id="purok" placeholder="Purok / Street">
+      </div>
+
+      <div class="card">
+        <h2>Head of Household</h2>
+        <input type="text" placeholder="Surname" id="headSurname">
+        <input type="text" placeholder="First Name" id="headFirstname">
+        <input type="text" placeholder="Middle Name" id="headMiddlename">
+        <select id="headGender">
+          <option value="">--Gender--</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+        <input type="text" placeholder="Place of Birth" id="headBirthplace">
+        <input type="date" id="headDob">
+        <input type="number" placeholder="Age" id="headAge" readonly>
+        <input type="text" placeholder="Civil Status" id="headCivilStatus">
+        <input type="text" placeholder="Occupation" id="headOccupation">
+        <input type="text" placeholder="Education" id="headEducation">
+        <input type="text" placeholder="Contact Number" id="headContact">
+        <input type="email" placeholder="Email Address" id="headEmail">
+      </div>
+
+      <div class="card">
+        <h2>Family Members</h2>
+        <div id="members"></div>
+        <button onclick="addMember()">+ Add Member</button>
+      </div>
+
+      <button onclick="submitHousehold()">💾 Save Household</button>
+    </section>
+
+    <!-- Health -->
+    <section id="health" class="section">
+      <h2>Health Monitoring</h2>
+      <div class="health-wrapper">
+        <div class="member-list" id="healthMemberList"></div>
+        <div class="member-card" id="healthCardContainer">
+          <p>Select a family member to view/edit health data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nutrition -->
+    <section id="nutrition" class="section">
+      <h2>Nutrition Monitoring</h2>
+      <div class="health-wrapper">
+        <div class="member-list" id="nutritionMemberList"></div>
+        <div class="member-card" id="nutritionCardContainer">
+          <p>Select a family member to view/edit nutrition data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seniors -->
+    <section id="seniors" class="section">
+      <h2>Seniors (60+)</h2>
+      <div id="seniorContainer"></div>
+    </section>
+
+    <!-- Daycare -->
+    <section id="daycare" class="section">
+      <h2>Daycare (0–5)</h2>
+      <div id="daycareContainer"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

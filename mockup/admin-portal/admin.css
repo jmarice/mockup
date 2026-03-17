@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+}
+
+.sidebar {
+  width: 220px;
+  background-color: #2f8f4e;
+  color: white;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.sidebar h2 { text-align: center; margin-bottom: 30px; }
+
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar ul li {
+  padding: 15px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+.sidebar ul li:hover { background-color: #1f5f35; }
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+.section { display: none; }
+.section.active { display: block; }
+
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.card {
+  background-color: #eaf6ed;
+  padding: 20px;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 150px;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+table th, table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+table th { background-color: #d4f0d6; }
+
+.member-list {
+  width: 200px;
+  float: left;
+  margin-right: 20px;
+}
+.details { overflow: hidden; }
+
+.member-list button {
+  display: block;
+  width: 100%;
+  margin-bottom: 5px;
+  padding: 8px;
+  border: none;
+  background-color: #2f8f4e;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  text-align: left;
+}
+.member-list button:hover { background-color: #1f5f35; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-left: 5px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  color: #fff;
+}
+.badge.age { background-color: #28a745; }
+.badge.nutrition.normal { background-color: #28a745; }
+.badge.nutrition.underweight { background-color: #ffc107; }
+.badge.nutrition.overweight { background-color: #dc3545; }
